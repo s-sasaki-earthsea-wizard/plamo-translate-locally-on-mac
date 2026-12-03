@@ -1,0 +1,64 @@
+:root {
+  font-family: system-ui, -apple-system, 'Hiragino Sans', sans-serif;
+  line-height: 1.5;
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin: 0 0 1rem;
+}
+
+.controls,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+@media (max-width: 720px) {
+  .panes {
+    grid-template-columns: 1fr;
+  }
+}
+
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 50vh;
+  padding: 0.75rem;
+  font: inherit;
+  resize: vertical;
+}
+
+button {
+  font: inherit;
+  padding: 0.4rem 1.2rem;
+}
+
+.status {
+  opacity: 0.75;
+}
+
+.status.error {
+  color: #d1242f;
+  opacity: 1;
+}
