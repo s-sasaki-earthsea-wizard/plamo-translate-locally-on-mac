@@ -79,7 +79,7 @@ cmd_start() {
   rm -f "$pidfile.tmp"
   printf '%s\n%s\n' "$pid" "$(proc_start "$pid")" >"$pidfile"
 
-  printf '%s: starting (PID %s, log %s) ' "$name" "$pid" "${logfile#"$ROOT_DIR"/}"
+  printf '%s: starting (PID %s, log %s) ' "$name" "$pid" "$logfile"
   elapsed=0
   while ! url_ok "$url"; do
     if ! kill -0 "$pid" 2>/dev/null; then

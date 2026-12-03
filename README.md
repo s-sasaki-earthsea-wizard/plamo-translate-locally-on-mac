@@ -28,6 +28,17 @@ Run `make` (or `make help`) for all targets. Each service also has its own targe
 - `make stop` only stops processes started by `make start`. A server started by hand is reported and left running, and `make start` refuses to use a port that is already taken.
 - `make setup` uses stamp files, so it is a no-op once everything is in place and can be rerun offline.
 
+### Global command
+
+`make install` symlinks [bin/plamo-translate](bin/plamo-translate) into `~/.local/bin` (set `BIN_DIR` to change it), so the services can be controlled from any directory:
+
+```sh
+plamo-translate start     # start both if needed, then open the web UI in the browser
+plamo-translate status    # also: stop / restart / open / logs / help
+```
+
+The command is a thin wrapper around this Makefile; it finds the repository by resolving its symlink (override with `PLAMO_TRANSLATE_HOME`), and `API_PORT` / `WEB_PORT` from the environment are honored. `make uninstall` removes the symlink, and neither target touches a file that is not a link to this repository.
+
 The sections below describe the same steps without make.
 
 ## Setup (online, once)

@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Start, stop, or check the PLaMo 3 Translate API server and web UI from any
+# directory. This is a thin wrapper around the repository's Makefile.
+#
+# Usage: plamo-translate {start|stop|restart|status|open|logs|help}
+#
+#   start    Start the API server and the web UI (if not running) and open the
+#            web UI in the default browser
+#   stop     Stop both (only processes started by this command or `make start`)
+#   restart  Restart both
+#   status   Show the state of both
+#   open     Open the web UI in the default browser
+#   logs     Follow both logs (Ctrl+C to quit)
+#
+# Install with `make install` in the repository, which symlinks this file into
+# ~/.local/bin. The repository is found by resolving that symlink.
+#
+# Environment:
+#   PLAMO_TRANSLATE_HOME  repository (default: the directory above this script)
+#   API_PORT              API server port (default: 8721)
+#   WEB_PORT              web UI port (default: 5173)
+set -euo pipefail
+
+PROG="plamo-translate"
+SELF="$(readlink -f "${BASH_SOURCE[0]}")"
+PLAMO_TRANSLATE_HOME="${PLAMO_TRANSLATE_HOME:-$(dirname "$(dirname "$SELF")")}"
+PLAMO_TRANSLATE_HOME="${PLAMO_TRANSLATE_HOME%/}"
+
+usage() {
+  sed -n 's/^# \{0,1\}//; 5,13p' "$SELF"
+}
+
+if [[ ! -f "$PLAMO_TRANSLATE_HOME/Makefile" ]]; then
+  echo "$PROG: Makefile not found in PLAMO_TRANSLATE_HOME=$PLAMO_TRANSLATE_HOME" >&2
+  exit 1
+fi
+
+run_make() {
+  make -C "$PLAMO_TRANSLATE_HOME" --no-print-directory "$@"
+}
+
+case "${1:-}" in
+  start) run_make start open ;;
+  stop | restart | status | open | logs) run_make "$1" ;;
+  help | -h | --help) usage ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac
