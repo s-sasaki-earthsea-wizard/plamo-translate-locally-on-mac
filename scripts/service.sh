@@ -26,7 +26,10 @@ STOP_TIMEOUT="${STOP_TIMEOUT:-15}"
 die() { echo "error: $*" >&2; exit 1; }
 
 # Start time of a PID as reported by ps (empty if the process is gone).
-proc_start() { ps -o lstart= -p "$1" 2>/dev/null | sed 's/^ *//; s/ *$//' || true; }
+# The lstart format follows the locale ("Thu Dec  3 ..." vs "木 12/ 3 ..."), so
+# ps runs in the C locale: otherwise a PID file written from one shell looks
+# stale from a shell with another locale and is removed.
+proc_start() { LC_ALL=C ps -o lstart= -p "$1" 2>/dev/null | sed 's/^ *//; s/ *$//' || true; }
 
 # PIDs listening on a TCP port, space separated (empty if none).
 port_pids() {
