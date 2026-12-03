@@ -20,6 +20,10 @@ WEB_URL := http://$(HOST):$(WEB_PORT)/
 SERVICE := scripts/service.sh
 RUN_DIR := .run
 
+# Global command installed by `make install`.
+COMMAND := plamo-translate
+BIN_DIR ?= $(HOME)/.local/bin
+
 # Stamp files let `make setup` skip steps that are already done, so it can be
 # rerun offline once everything is in place.
 VENV_STAMP := .venv/.make-synced
@@ -30,6 +34,7 @@ MODEL_STAMP := $(MODEL_DIR)/.make-downloaded
 	start stop restart status logs open \
 	server-start server-stop server-restart server-status server-logs \
 	web-start web-stop web-restart web-status web-logs \
+	install uninstall \
 	demo api-demo web-build web-lint clean \
 	check-server-deps check-web-deps
 
@@ -68,7 +73,7 @@ $(MODEL_STAMP): | $(VENV_STAMP)
 ##@ API server + web UI (offline)
 
 start: server-start web-start ## Start the API server, then the web UI
-	@echo "Open $(WEB_URL) (or run 'make open')"
+	@echo "Web UI: $(WEB_URL)"
 
 stop: web-stop server-stop ## Stop the web UI and the API server
 
@@ -82,7 +87,8 @@ logs: ## Follow both logs (Ctrl+C to quit)
 	@tail -n 20 -F $(RUN_DIR)/server.log $(RUN_DIR)/web.log
 
 open: ## Open the web UI in the default browser
-	open $(WEB_URL)
+	@echo "Opening $(WEB_URL)"
+	@open $(WEB_URL)
 
 ##@ API server only
 
@@ -122,6 +128,27 @@ web-status: ## Show the state of the web UI
 
 web-logs: ## Follow the web UI log
 	@tail -n 50 -F $(RUN_DIR)/web.log
+
+##@ Global command (plamo-translate)
+
+install: ## Symlink bin/plamo-translate into BIN_DIR (default ~/.local/bin)
+	@mkdir -p $(BIN_DIR)
+	@src="$(CURDIR)/bin/$(COMMAND)"; dest="$(BIN_DIR)/$(COMMAND)"; \
+	if { [ -e "$$dest" ] || [ -L "$$dest" ]; } && [ "$$(readlink "$$dest")" != "$$src" ]; then \
+		echo "error: $$dest already exists and is not a link to $$src; remove it first" >&2; exit 1; \
+	fi; \
+	ln -sfn "$$src" "$$dest" && echo "Installed $$dest -> $$src"
+	@case ":$$PATH:" in *":$(BIN_DIR):"*) ;; *) echo "note: $(BIN_DIR) is not in PATH" ;; esac
+
+uninstall: ## Remove the plamo-translate symlink from BIN_DIR
+	@src="$(CURDIR)/bin/$(COMMAND)"; dest="$(BIN_DIR)/$(COMMAND)"; \
+	if [ -L "$$dest" ] && [ "$$(readlink "$$dest")" = "$$src" ]; then \
+		rm "$$dest" && echo "Removed $$dest"; \
+	elif [ -e "$$dest" ] || [ -L "$$dest" ]; then \
+		echo "error: $$dest is not a link to $$src; left untouched" >&2; exit 1; \
+	else \
+		echo "$$dest is not installed"; \
+	fi
 
 ##@ Development
 
