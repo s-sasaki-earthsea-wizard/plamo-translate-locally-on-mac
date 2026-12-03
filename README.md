@@ -82,8 +82,15 @@ cd web && npm run dev
 
 Open <http://127.0.0.1:5173/>.
 
-- Vite proxies `/v1` to `http://127.0.0.1:8721`, so the browser stays on one origin and `serve.py` needs no `--allowed-origins`. Set `PLAMO_API_TARGET` to point elsewhere.
-- Features: source / target language (source auto-detected by default), Japanese style (`polite` / `plain`, only for `ja`), Cmd+Enter to translate, cancel, error display (the `error` body of the HTTP 404 described above is shown as is).
+- Vite proxies `/v1` and `/health` to `http://127.0.0.1:8721`, so the browser stays on one origin and `serve.py` needs no `--allowed-origins`. Set `PLAMO_API_TARGET` to point elsewhere.
+- Features:
+  - Source / target language (source auto-detected by default), one-click buttons for ja / en / zh-hans / ko, and a swap button
+  - Japanese style (`polite` / `plain`, only for `ja`)
+  - Cmd+Enter to translate, Esc to cancel, elapsed time, copy
+  - Reading under the translation: pinyin for `zh-hans` / `zh-hant` ([pinyin-pro](https://github.com/zh-lx/pinyin-pro), MIT) and romanization for `ko` (`romanize` from [es-hangul](https://github.com/toss/es-hangul), MIT); both run in the browser and are loaded only when needed
+  - Server status badge (polls `/health` every 15 s)
+  - Error display (the `error` body of the HTTP 404 described above is shown as is)
+- Light and dark themes follow the OS setting. Only system fonts are used, so the UI works offline.
 - Both servers bind to `127.0.0.1` only.
 
 ## License
