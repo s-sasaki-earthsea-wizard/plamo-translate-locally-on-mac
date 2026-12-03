@@ -99,6 +99,8 @@ Client examples (parallel requests, translation history, glossary, limit check):
 uv run --offline python examples/api_client_demo.py
 ```
 
+The demo connects to `http://127.0.0.1:8721`; set `PLAMO_API_TARGET` (the same variable as the web UI proxy) to use another server. `make api-demo` sets it from `API_PORT`.
+
 ## Web UI (local, browser)
 
 A minimal React + Vite front end in `web/` calls the API server above. Requires Node.js (verified on v26.12.1).

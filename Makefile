@@ -155,8 +155,8 @@ uninstall: ## Remove the plamo-translate symlink from BIN_DIR
 demo: check-server-deps ## Run the in-process translation demo (no server needed)
 	HF_HUB_OFFLINE=1 uv run --offline python examples/translate_demo.py
 
-api-demo: ## Run the API client demo against the running server (port 8721)
-	uv run --offline python examples/api_client_demo.py
+api-demo: ## Run the API client demo against the running server (port API_PORT)
+	PLAMO_API_TARGET=$(API_URL) uv run --offline python examples/api_client_demo.py
 
 web-build: check-web-deps ## Type-check and build the web UI into web/dist
 	cd web && npm run build
