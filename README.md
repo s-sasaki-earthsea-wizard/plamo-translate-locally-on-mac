@@ -10,6 +10,26 @@ Run [PLaMo 3 Translate 8B (MLX 4-bit)](https://huggingface.co/pfnet/plamo-3-tran
 
 Verified versions (locked in `uv.lock`): mlx 0.32.5, mlx-lm 0.32.2, transformers 5.25.1, numba 0.68.1, Python 3.12.
 
+## Quick start (make)
+
+```sh
+make setup    # online, once: uv sync, npm ci in web/, model download
+make start    # API server (127.0.0.1:8721), then web UI (127.0.0.1:5173), in the background
+make open     # open the web UI in the browser
+make status   # state of both
+make stop     # stop both
+```
+
+Run `make` (or `make help`) for all targets. Each service also has its own targets: `server-start` / `server-stop` / `server-restart` / `server-status` / `server-logs` and `web-start` / `web-stop` / `web-restart` / `web-status` / `web-logs`.
+
+- `make start` waits until each service answers (`/health` for the API server) and prints the last lines of the log if a service exits during startup.
+- PID files and logs go to `.run/` (`server.log`, `web.log`; the previous run's log is kept as `*.log.prev`). `make logs` follows both.
+- Ports can be changed per call, e.g. `make start API_PORT=8731 WEB_PORT=5183`; the web UI proxy follows `API_PORT`.
+- `make stop` only stops processes started by `make start`. A server started by hand is reported and left running, and `make start` refuses to use a port that is already taken.
+- `make setup` uses stamp files, so it is a no-op once everything is in place and can be rerun offline.
+
+The sections below describe the same steps without make.
+
 ## Setup (online, once)
 
 ```sh
