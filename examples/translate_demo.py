@@ -1,7 +1,7 @@
 """Smoke test for PLaMo 3 Translate 8B (MLX 4-bit) running fully offline.
 
 Usage:
-    HF_HUB_OFFLINE=1 uv run python translate_demo.py
+    HF_HUB_OFFLINE=1 uv run python examples/translate_demo.py
 """
 
 import time
@@ -10,7 +10,7 @@ from pathlib import Path
 from mlx_lm import generate, load
 from mlx_lm.sample_utils import make_sampler
 
-MODEL_DIR = Path(__file__).resolve().parent / "models" / "plamo-3-translate-8b-MLX-4bit"
+MODEL_DIR = Path(__file__).resolve().parents[1] / "models" / "plamo-3-translate-8b-MLX-4bit"
 
 # (source text, chat template kwargs)
 EXAMPLES = [

@@ -1,7 +1,7 @@
 """Exercise the PLaMo 3 Translate server started with the bundled serve.py.
 
 Start the server first (see README), then:
-    uv run python api_client_demo.py
+    uv run python examples/api_client_demo.py
 """
 
 import time

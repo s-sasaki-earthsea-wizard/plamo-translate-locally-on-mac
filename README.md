@@ -21,7 +21,7 @@ uv run hf download pfnet/plamo-3-translate-8b-MLX-4bit \
 ## Run (offline)
 
 ```sh
-HF_HUB_OFFLINE=1 uv run --offline python translate_demo.py
+HF_HUB_OFFLINE=1 uv run --offline python examples/translate_demo.py
 ```
 
 Options are passed as chat template kwargs, not in the source text:
@@ -65,7 +65,7 @@ curl -s http://127.0.0.1:8721/v1/chat/completions -H 'Content-Type: application/
 Client examples (parallel requests, translation history, glossary, limit check):
 
 ```sh
-uv run --offline python api_client_demo.py
+uv run --offline python examples/api_client_demo.py
 ```
 
 ## Web UI (local, browser)
