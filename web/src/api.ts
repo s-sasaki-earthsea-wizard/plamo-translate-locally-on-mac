@@ -69,3 +69,20 @@ function formatError(error: unknown): string {
   }
   return JSON.stringify(error)
 }
+
+export type ServerHealth = 'ok' | 'loading' | 'offline'
+
+/**
+ * Probe mlx_lm.server's /health: 200 when ready, 503 while the model is not
+ * usable yet. Anything else (proxy error, no response) counts as offline.
+ */
+export async function checkHealth(signal?: AbortSignal): Promise<ServerHealth> {
+  try {
+    const res = await fetch('/health', { signal, cache: 'no-store' })
+    if (res.ok) return 'ok'
+    return res.status === 503 ? 'loading' : 'offline'
+  } catch (e) {
+    if (e instanceof DOMException && e.name === 'AbortError') throw e
+    return 'offline'
+  }
+}

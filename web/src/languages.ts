@@ -56,3 +56,28 @@ export const LANGUAGES: ReadonlyArray<{ code: string; name: string }> = [
   { code: 'uz', name: 'Uzbek' },
   { code: 'vi', name: 'Vietnamese' },
 ]
+
+const NAMES: ReadonlyMap<string, string> = new Map(LANGUAGES.map((l) => [l.code, l.name]))
+
+export function languageName(code: string): string {
+  return NAMES.get(code) ?? code
+}
+
+// One-click picks shown under the language selects; labels are endonyms.
+export const QUICK_LANGUAGES: ReadonlyArray<{ code: string; label: string }> = [
+  { code: 'ja', label: '日本語' },
+  { code: 'en', label: 'English' },
+  { code: 'zh-hans', label: '简体中文' },
+  { code: 'ko', label: '한국어' },
+]
+
+/**
+ * BCP 47 tag for the `lang` attribute, so the browser picks the right CJK
+ * glyphs and fonts (Han characters differ between ja, zh-Hans, zh-Hant).
+ */
+export function htmlLang(code: string): string {
+  if (code === 'ja-easy') return 'ja'
+  if (code === 'zh-hans') return 'zh-Hans'
+  if (code === 'zh-hant') return 'zh-Hant'
+  return code
+}
