@@ -2,15 +2,20 @@
 
 Start the server first (see README), then:
     uv run python examples/api_client_demo.py
+
+Set PLAMO_API_TARGET (same variable as the web UI proxy) to use a server other
+than http://127.0.0.1:8721; `make api-demo` sets it from API_PORT.
 """
 
+import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 from openai import APIStatusError, OpenAI
 
-BASE_URL = "http://127.0.0.1:8721/v1"
+API_TARGET = os.environ.get("PLAMO_API_TARGET", "http://127.0.0.1:8721")
+BASE_URL = f"{API_TARGET.rstrip('/')}/v1"
 MODEL = "."
 STOP = ["<|plamo:tag|>", "<|plamo:bos|>"]
 
