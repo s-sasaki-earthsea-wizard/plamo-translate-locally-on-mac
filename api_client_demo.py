@@ -10,7 +10,7 @@ from typing import Any
 
 from openai import APIStatusError, OpenAI
 
-BASE_URL = "http://127.0.0.1:8000/v1"
+BASE_URL = "http://127.0.0.1:8721/v1"
 MODEL = "."
 STOP = ["<|plamo:tag|>", "<|plamo:bos|>"]
 

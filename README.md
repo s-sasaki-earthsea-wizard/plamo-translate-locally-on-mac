@@ -43,7 +43,7 @@ The bundled `serve.py` imports `server.py` from its own directory, so start it f
 ```sh
 cd models/plamo-3-translate-8b-MLX-4bit
 HF_HUB_OFFLINE=1 uv run --offline --project ../.. python serve.py \
-  --model . --trust-remote-code --host 127.0.0.1 --port 8000
+  --model . --trust-remote-code --host 127.0.0.1 --port 8721
 ```
 
 - Model id is `.` (set `PLAMO_MLX_SERVED_MODEL_NAME` to use an alias).
@@ -53,7 +53,7 @@ HF_HUB_OFFLINE=1 uv run --offline --project ../.. python serve.py \
 - `mlx_lm.server` is not meant for production; keep it bound to `127.0.0.1`.
 
 ```sh
-curl -s http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{
+curl -s http://127.0.0.1:8721/v1/chat/completions -H 'Content-Type: application/json' -d '{
   "model": ".",
   "messages": [{"role": "user", "content": "The meeting has been rescheduled to next Monday."}],
   "chat_template_kwargs": {"target_lang": "ja"},
@@ -67,6 +67,31 @@ Client examples (parallel requests, translation history, glossary, limit check):
 ```sh
 uv run --offline python api_client_demo.py
 ```
+
+## Web UI (local, browser)
+
+A minimal React + Vite front end in `web/` calls the API server above. Requires Node.js (verified on v26.12.1).
+
+```sh
+# once, online
+cd web && npm install
+
+# start the API server (see above), then in another terminal
+cd web && npm run dev
+```
+
+Open <http://127.0.0.1:5173/>.
+
+- Vite proxies `/v1` and `/health` to `http://127.0.0.1:8721`, so the browser stays on one origin and `serve.py` needs no `--allowed-origins`. Set `PLAMO_API_TARGET` to point elsewhere.
+- Features:
+  - Source / target language (source auto-detected by default), one-click buttons for ja / en / zh-hans / ko, and a swap button
+  - Japanese style (`polite` / `plain`, only for `ja`)
+  - Cmd+Enter to translate, Esc to cancel, elapsed time, copy
+  - Reading under the translation: pinyin for `zh-hans` / `zh-hant` ([pinyin-pro](https://github.com/zh-lx/pinyin-pro), MIT) and romanization for `ko` (`romanize` from [es-hangul](https://github.com/toss/es-hangul), MIT); both run in the browser and are loaded only when needed
+  - Server status badge (polls `/health` every 15 s)
+  - Error display (the `error` body of the HTTP 404 described above is shown as is)
+- Light and dark themes follow the OS setting. Only system fonts are used, so the UI works offline.
+- Both servers bind to `127.0.0.1` only.
 
 ## License
 
