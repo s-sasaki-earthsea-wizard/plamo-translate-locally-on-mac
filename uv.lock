@@ -741,7 +741,7 @@ wheels = [
 ]
 
 [[package]]
-name = "prepare-plamo-3-translate"
+name = "plamo-translate-locally-on-mac"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
