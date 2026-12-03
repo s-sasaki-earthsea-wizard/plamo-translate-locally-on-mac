@@ -43,7 +43,7 @@ The bundled `serve.py` imports `server.py` from its own directory, so start it f
 ```sh
 cd models/plamo-3-translate-8b-MLX-4bit
 HF_HUB_OFFLINE=1 uv run --offline --project ../.. python serve.py \
-  --model . --trust-remote-code --host 127.0.0.1 --port 8000
+  --model . --trust-remote-code --host 127.0.0.1 --port 8721
 ```
 
 - Model id is `.` (set `PLAMO_MLX_SERVED_MODEL_NAME` to use an alias).
@@ -53,7 +53,7 @@ HF_HUB_OFFLINE=1 uv run --offline --project ../.. python serve.py \
 - `mlx_lm.server` is not meant for production; keep it bound to `127.0.0.1`.
 
 ```sh
-curl -s http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{
+curl -s http://127.0.0.1:8721/v1/chat/completions -H 'Content-Type: application/json' -d '{
   "model": ".",
   "messages": [{"role": "user", "content": "The meeting has been rescheduled to next Monday."}],
   "chat_template_kwargs": {"target_lang": "ja"},
