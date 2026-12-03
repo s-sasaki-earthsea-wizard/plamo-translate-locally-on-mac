@@ -1,0 +1,12 @@
+[project]
+name = "prepare-plamo-3-translate"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "huggingface-hub>=2.5.0",
+    "mlx>=0.32.5",
+    "mlx-lm>=0.32.2",
+    "numba>=0.68.1",
+    "openai>=3.63.0",
+    "transformers>=5.25.1",
+]
