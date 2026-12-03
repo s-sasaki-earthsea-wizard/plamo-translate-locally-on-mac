@@ -68,6 +68,24 @@ Client examples (parallel requests, translation history, glossary, limit check):
 uv run --offline python api_client_demo.py
 ```
 
+## Web UI (local, browser)
+
+A minimal React + Vite front end in `web/` calls the API server above. Requires Node.js (verified on v26.12.1).
+
+```sh
+# once, online
+cd web && npm install
+
+# start the API server (see above), then in another terminal
+cd web && npm run dev
+```
+
+Open <http://127.0.0.1:5173/>.
+
+- Vite proxies `/v1` to `http://127.0.0.1:8721`, so the browser stays on one origin and `serve.py` needs no `--allowed-origins`. Set `PLAMO_API_TARGET` to point elsewhere.
+- Features: source / target language (source auto-detected by default), Japanese style (`polite` / `plain`, only for `ja`), Cmd+Enter to translate, cancel, error display (the `error` body of the HTTP 404 described above is shown as is).
+- Both servers bind to `127.0.0.1` only.
+
 ## License
 
 The model is distributed under the PLaMo Community License (free for personal and non-commercial use; commercial use requires registration). See `models/plamo-3-translate-8b-MLX-4bit/LICENSE` and the model card.
