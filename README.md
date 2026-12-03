@@ -1,6 +1,11 @@
-# prepare-PLaMo-3-Translate
+# plamo-translate-locally-on-mac
 
 Run [PLaMo 3 Translate 8B (MLX 4-bit)](https://huggingface.co/pfnet/plamo-3-translate-8b-MLX-4bit) locally on Apple Silicon, fully offline after setup.
+
+Built with PLaMo.
+This is an unofficial personal project, not affiliated with or endorsed by Preferred Networks, Inc.
+The repository contains no model weights or model code; `make setup` downloads the model from Hugging Face.
+See [License](#license) for the terms that apply to the code and to the model.
 
 ## Requirements
 
@@ -128,4 +133,12 @@ Open <http://127.0.0.1:5173/>.
 
 ## License
 
-The model is distributed under the PLaMo Community License (free for personal and non-commercial use; commercial use requires registration). See `models/plamo-3-translate-8b-MLX-4bit/LICENSE` and the model card.
+The code in this repository is licensed under the [Apache License 2.0](LICENSE).
+It covers only the files in this repository.
+
+The model is not part of this repository and is not covered by the Apache License 2.0.
+It is distributed by Preferred Networks, Inc. under the [PLaMo Community License](https://plamo.preferredai.jp/info/plamo-community-license-en) ([Japanese](https://plamo.preferredai.jp/info/plamo-community-license-ja)), and using the model binds you to that license.
+Personal and academic use is free; use in business or for profit, including internal use within an organization, requires prior registration with PFN and is subject to the license's revenue condition.
+After `make setup`, the license text is in `models/plamo-3-translate-8b-MLX-4bit/LICENSE/` (`en` and `ja`); read it and the [model card](https://huggingface.co/pfnet/plamo-3-translate-8b-MLX-4bit) for the full terms.
+
+The web UI loads [pinyin-pro](https://github.com/zh-lx/pinyin-pro) and [es-hangul](https://github.com/toss/es-hangul), both MIT, as npm dependencies.
